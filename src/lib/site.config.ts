@@ -183,7 +183,7 @@ export const siteConfig: SiteConfig = {
   volunteerUrl: '',
   description: 'Helping to feed the tamariki whanau and those in need.',
   shortDescription: 'Helping to feed the tamariki whanau and those in need.',
-  url: 'https://freeforcharity.github.io',
+  url: 'https://soulfoodwhangarei.org',
   twitterHandle: '',
   contactEmail: '',
   keywords: ['nonprofit', 'charity', 'donate', 'volunteer', "Soul Food What's Cooking Whangarei"],
