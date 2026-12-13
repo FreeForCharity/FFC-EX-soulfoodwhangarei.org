@@ -189,7 +189,7 @@ export const siteConfig: SiteConfig = {
   keywords: ['nonprofit', 'charity', 'donate', 'volunteer', "Soul Food What's Cooking Whangarei"],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
-  social: [],
+  social: [{ label: '', href: '' }],
   // Not a US organization: it has no EIN, so none is pending either (the
   // footer then omits the EIN line).
   ein: '',
@@ -211,16 +211,7 @@ export const siteConfig: SiteConfig = {
 
   // Footer-standard fields still awaiting the charity; each renders a visible
   // 'awaiting information' placeholder until it is filled in.
-  pending: [
-    'email',
-    'donationUrl',
-    'volunteerUrl',
-    'phone',
-    'address',
-    'guidestar',
-    'social',
-    'team',
-  ],
+  pending: ['email', 'donationUrl', 'volunteerUrl', 'phone', 'address', 'guidestar', 'team'],
 }
 
 function configuredBasePath(): string {
