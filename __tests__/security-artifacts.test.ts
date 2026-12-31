@@ -6,6 +6,11 @@ const GITHUB_PAGES_PROJECT_PATH = '/FFC-EX-soulfoodwhangarei.org'
 
 const root = process.cwd()
 
+// Same signal deploy.yml reads: a non-empty public/CNAME means the custom
+// domain serves the root; without one GitHub Pages serves the project path.
+const hasCname = existsSync(join(root, 'public/CNAME'))
+const deployPrefix = hasCname ? '' : GITHUB_PAGES_PROJECT_PATH
+
 function readFixture(path: string): string {
   return readFileSync(join(root, path), 'utf8')
 }
@@ -59,9 +64,8 @@ describe('deployable security artifacts', () => {
       expect(wellKnownPayload).not.toMatch(/^Contact:/m)
     }
     expect(wellKnownPayload).toContain('Preferred-Languages: en')
-    // No public/CNAME: the site is served only under the GitHub Pages project
-    // path, so every URL carries it.
-    const base = `${siteConfig.url}${GITHUB_PAGES_PROJECT_PATH}`
+    // One deploy serves one origin+prefix, chosen by public/CNAME (see above).
+    const base = `${siteConfig.url.replace(/\/$/, '')}${deployPrefix}`
     expect(wellKnownPayload).toContain(`Canonical: ${base}/.well-known/security.txt`)
     expect(wellKnownPayload).toContain(`Canonical: ${base}/security.txt`)
     expect(wellKnownPayload).toContain(`Policy: ${base}${siteConfig.vulnerabilityDisclosurePath}`)
